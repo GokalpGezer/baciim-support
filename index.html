@@ -5,101 +5,459 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bacıım – Destek & Gizlilik</title>
   <style>
-    body { font-family: -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.7; }
-    h1 { color: #7B3F00; } h2 { color: #5C2D00; margin-top: 32px; }
-    a { color: #7B3F00; }
-    hr { margin: 48px 0; border: none; border-top: 1px solid #ddd; }
-    .lang { font-size: 13px; color: #999; margin-bottom: 4px; }
+    :root {
+      --primary: #C8860A;
+      --primary-dark: #7B3F00;
+      --bg: #0E0603;
+      --card: #1A0C04;
+      --card-border: #3A1F08;
+      --text: #F0E6D3;
+      --text-muted: #A08060;
+      --accent: #FFD700;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #3B1F0A 0%, #1E0F05 50%, #2D1608 100%);
+      padding: 60px 20px 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .hero-icon { font-size: 56px; margin-bottom: 12px; }
+    .hero h1 {
+      font-size: 38px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .hero a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .hero a:hover { text-decoration: underline; }
+
+    /* Language switcher */
+    .lang-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 6, 3, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    .lang-btn:hover, .lang-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Content */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .updated {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+    .intro {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card ul li {
+      padding-left: 18px;
+      position: relative;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    .card ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+    }
+    .card p {
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    .card a { color: var(--accent); text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+
+    strong { color: var(--accent); font-weight: 600; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid var(--card-border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
   </style>
 </head>
 <body>
 
-<h1>Bacıım</h1>
-<p>Destek için: <a href="mailto:destek@baciim.com">destek@baciim.com</a></p>
+<div class="hero">
+  <div class="hero-icon">🔮</div>
+  <h1>Bacıım</h1>
+  <p>Destek: <a href="mailto:destek@baciim.com">destek@baciim.com</a></p>
+</div>
 
-<hr>
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('tr')">🇹🇷 Türkçe</button>
+  <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
+  <button class="lang-btn" onclick="setLang('de')">🇩🇪 Deutsch</button>
+  <button class="lang-btn" onclick="setLang('fr')">🇫🇷 Français</button>
+  <button class="lang-btn" onclick="setLang('es')">🇪🇸 Español</button>
+</div>
 
-<!-- TÜRKÇE -->
-<p class="lang">🇹🇷 Türkçe</p>
-<h1>Gizlilik Politikası</h1>
-<p><em>Son güncelleme: Nisan 2026</em></p>
+<div class="container">
 
-<p>Bacıım uygulamasını kullandığınız için teşekkür ederiz. Gizliliğiniz bizim için önemlidir.</p>
+  <!-- TÜRKÇE -->
+  <div class="lang-section active" id="lang-tr">
+    <div class="section-title">Gizlilik Politikası</div>
+    <div class="updated">Son güncelleme: Nisan 2026</div>
+    <p class="intro">Bacıım uygulamasını kullandığınız için teşekkür ederiz. Gizliliğiniz bizim için önemlidir.</p>
 
-<h2>Toplanan Veriler</h2>
-<ul>
-  <li><strong>Hesap bilgileri:</strong> E-posta veya Google ile giriş yapıldığında kimlik doğrulama bilgileri.</li>
-  <li><strong>Profil bilgileri:</strong> Ad, burç, doğum tarihi gibi fal deneyimini kişiselleştirmek için girdiğiniz bilgiler.</li>
-  <li><strong>Satın alma bilgileri:</strong> Coin satın alımları Apple tarafından işlenir; kart bilgilerinize erişimimiz yoktur.</li>
-  <li><strong>Bildirim izni:</strong> Push bildirimleri gönderebilmek için izniniz alınır.</li>
-</ul>
+    <div class="card">
+      <h2>🗂 Toplanan Veriler</h2>
+      <ul>
+        <li><strong>Hesap bilgileri:</strong> E-posta veya Google ile giriş yapıldığında kimlik doğrulama bilgileri.</li>
+        <li><strong>Profil bilgileri:</strong> Ad, burç, doğum tarihi gibi fal deneyimini kişiselleştirmek için girdiğiniz bilgiler.</li>
+        <li><strong>Satın alma bilgileri:</strong> Coin satın alımları Apple tarafından işlenir; kart bilgilerinize erişimimiz yoktur.</li>
+        <li><strong>Bildirim izni:</strong> Push bildirimleri gönderebilmek için izniniz alınır.</li>
+      </ul>
+    </div>
 
-<h2>Verilerin Kullanımı</h2>
-<ul>
-  <li>Fal yorumlarını kişiselleştirmek</li>
-  <li>Coin bakiyenizi ve satın alımlarınızı yönetmek</li>
-  <li>Fal hazır olduğunda bildirim göndermek</li>
-</ul>
+    <div class="card">
+      <h2>⚙️ Verilerin Kullanımı</h2>
+      <ul>
+        <li>Fal yorumlarını kişiselleştirmek</li>
+        <li>Coin bakiyenizi ve satın alımlarınızı yönetmek</li>
+        <li>Fal hazır olduğunda bildirim göndermek</li>
+      </ul>
+    </div>
 
-<h2>Üçüncü Taraf Hizmetler</h2>
-<ul>
-  <li><strong>Supabase</strong> – Kullanıcı verileri güvenli şekilde saklanır.</li>
-  <li><strong>OneSignal</strong> – Push bildirimleri için kullanılır.</li>
-  <li><strong>OpenAI</strong> – Fal yorumları yapay zeka ile üretilir; kişisel bilgileriniz saklanmaz.</li>
-  <li><strong>Google AdMob</strong> – Uygulama içi reklam gösterimi için kullanılır.</li>
-  <li><strong>Apple IAP</strong> – Tüm ödemeler Apple altyapısı üzerinden yapılır.</li>
-</ul>
+    <div class="card">
+      <h2>🔗 Üçüncü Taraf Hizmetler</h2>
+      <ul>
+        <li><strong>Supabase</strong> – Kullanıcı verileri güvenli şekilde saklanır.</li>
+        <li><strong>OneSignal</strong> – Push bildirimleri için kullanılır.</li>
+        <li><strong>OpenAI</strong> – Fal yorumları yapay zeka ile üretilir; kişisel bilgileriniz bu hizmetler tarafından saklanmaz.</li>
+        <li><strong>Google AdMob</strong> – Uygulama içi reklam gösterimi için kullanılır.</li>
+        <li><strong>Apple IAP</strong> – Tüm ödemeler Apple altyapısı üzerinden yapılır.</li>
+      </ul>
+    </div>
 
-<h2>Veri Silme</h2>
-<p>Hesabınızı ve verilerinizi silmek için <a href="mailto:destek@baciim.com">destek@baciim.com</a> adresine yazın. Talebiniz 30 gün içinde işlenir.</p>
+    <div class="card">
+      <h2>🗑 Veri Silme</h2>
+      <p>Hesabınızı ve verilerinizi silmek için <a href="mailto:destek@baciim.com">destek@baciim.com</a> adresine yazın. Talebiniz 30 gün içinde işlenir.</p>
+    </div>
 
-<h2>Çocukların Gizliliği</h2>
-<p>Uygulama 9 yaş ve üzeri kullanıcılara yöneliktir. 9 yaşın altındaki bireylerden bilerek veri toplamıyoruz.</p>
+    <div class="card">
+      <h2>👦 Çocukların Gizliliği</h2>
+      <p>Uygulama 9 yaş ve üzeri kullanıcılara yöneliktir. 9 yaşın altındaki bireylerden bilerek veri toplamıyoruz.</p>
+    </div>
 
-<h2>İletişim</h2>
-<p><a href="mailto:destek@baciim.com">destek@baciim.com</a></p>
+    <div class="card">
+      <h2>✉️ İletişim</h2>
+      <p><a href="mailto:destek@baciim.com">destek@baciim.com</a></p>
+    </div>
+  </div>
 
-<hr>
+  <!-- ENGLISH -->
+  <div class="lang-section" id="lang-en">
+    <div class="section-title">Privacy Policy</div>
+    <div class="updated">Last updated: April 2026</div>
+    <p class="intro">Thank you for using Bacıım. Your privacy matters to us.</p>
 
-<!-- ENGLISH -->
-<p class="lang">🇬🇧 English</p>
-<h1>Privacy Policy</h1>
-<p><em>Last updated: April 2026</em></p>
+    <div class="card">
+      <h2>🗂 Data We Collect</h2>
+      <ul>
+        <li><strong>Account information:</strong> Authentication data when you sign in with email or Google.</li>
+        <li><strong>Profile information:</strong> Name, zodiac sign, birth date and other details you provide to personalize your experience.</li>
+        <li><strong>Purchase information:</strong> Coin purchases are processed by Apple; we never access your payment details.</li>
+        <li><strong>Notification permission:</strong> We request permission to send you push notifications.</li>
+      </ul>
+    </div>
 
-<p>Thank you for using Bacıım. Your privacy matters to us.</p>
+    <div class="card">
+      <h2>⚙️ How We Use Your Data</h2>
+      <ul>
+        <li>To personalize fortune-telling readings</li>
+        <li>To manage your coin balance and purchases</li>
+        <li>To notify you when your reading is ready</li>
+      </ul>
+    </div>
 
-<h2>Data We Collect</h2>
-<ul>
-  <li><strong>Account information:</strong> Authentication data when you sign in with email or Google.</li>
-  <li><strong>Profile information:</strong> Name, zodiac sign, birth date and other details you provide to personalize your experience.</li>
-  <li><strong>Purchase information:</strong> Coin purchases are processed by Apple; we never access your payment details.</li>
-  <li><strong>Notification permission:</strong> We request permission to send you push notifications.</li>
-</ul>
+    <div class="card">
+      <h2>🔗 Third-Party Services</h2>
+      <ul>
+        <li><strong>Supabase</strong> – Secure storage for user data.</li>
+        <li><strong>OneSignal</strong> – Push notification delivery.</li>
+        <li><strong>OpenAI</strong> – AI-generated readings; your personal data is not stored by these services.</li>
+        <li><strong>Google AdMob</strong> – Used for displaying in-app advertisements.</li>
+        <li><strong>Apple IAP</strong> – All payments are processed through Apple's infrastructure.</li>
+      </ul>
+    </div>
 
-<h2>How We Use Your Data</h2>
-<ul>
-  <li>To personalize fortune-telling readings</li>
-  <li>To manage your coin balance and purchases</li>
-  <li>To notify you when your reading is ready</li>
-</ul>
+    <div class="card">
+      <h2>🗑 Data Deletion</h2>
+      <p>To delete your account and data, email us at <a href="mailto:destek@baciim.com">destek@baciim.com</a>. Requests are processed within 30 days.</p>
+    </div>
 
-<h2>Third-Party Services</h2>
-<ul>
-  <li><strong>Supabase</strong> – Secure storage for user data.</li>
-  <li><strong>OneSignal</strong> – Push notification delivery.</li>
-  <li><strong>OpenAI</strong> – AI-generated readings; your personal data is not stored by these services.</li>
-  <li><strong>Google AdMob</strong> – Used for displaying in-app advertisements.</li>
-  <li><strong>Apple IAP</strong> – All payments are processed through Apple's infrastructure.</li>
-</ul>
+    <div class="card">
+      <h2>👦 Children's Privacy</h2>
+      <p>This app is intended for users aged 9 and older. We do not knowingly collect data from children under 9.</p>
+    </div>
 
-<h2>Data Deletion</h2>
-<p>To delete your account and data, email us at <a href="mailto:destek@baciim.com">destek@baciim.com</a>. Requests are processed within 30 days.</p>
+    <div class="card">
+      <h2>✉️ Contact</h2>
+      <p><a href="mailto:destek@baciim.com">destek@baciim.com</a></p>
+    </div>
+  </div>
 
-<h2>Children's Privacy</h2>
-<p>This app is intended for users aged 9 and older. We do not knowingly collect data from children under 9.</p>
+  <!-- DEUTSCH -->
+  <div class="lang-section" id="lang-de">
+    <div class="section-title">Datenschutzrichtlinie</div>
+    <div class="updated">Letzte Aktualisierung: April 2026</div>
+    <p class="intro">Danke, dass du Bacıım verwendest. Deine Privatsphäre ist uns wichtig.</p>
 
-<h2>Contact</h2>
-<p><a href="mailto:destek@baciim.com">destek@baciim.com</a></p>
+    <div class="card">
+      <h2>🗂 Erhobene Daten</h2>
+      <ul>
+        <li><strong>Kontoinformationen:</strong> Authentifizierungsdaten beim Anmelden mit E-Mail oder Google.</li>
+        <li><strong>Profilinformationen:</strong> Name, Sternzeichen, Geburtsdatum und andere Angaben zur Personalisierung deiner Erfahrung.</li>
+        <li><strong>Kaufinformationen:</strong> Coin-Käufe werden von Apple abgewickelt; wir haben keinen Zugriff auf deine Zahlungsdaten.</li>
+        <li><strong>Benachrichtigungserlaubnis:</strong> Wir fragen nach deiner Erlaubnis, Push-Benachrichtigungen zu senden.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ Verwendung deiner Daten</h2>
+      <ul>
+        <li>Personalisierung von Wahrsagungen</li>
+        <li>Verwaltung deines Coin-Guthabens und deiner Käufe</li>
+        <li>Benachrichtigung, wenn deine Deutung fertig ist</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🔗 Drittanbieter-Dienste</h2>
+      <ul>
+        <li><strong>Supabase</strong> – Sichere Speicherung von Nutzerdaten.</li>
+        <li><strong>OneSignal</strong> – Zustellung von Push-Benachrichtigungen.</li>
+        <li><strong>OpenAI</strong> – KI-generierte Deutungen; deine persönlichen Daten werden von diesen Diensten nicht gespeichert.</li>
+        <li><strong>Google AdMob</strong> – Wird zur Anzeige von In-App-Werbung verwendet.</li>
+        <li><strong>Apple IAP</strong> – Alle Zahlungen werden über Apples Infrastruktur abgewickelt.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🗑 Datenlöschung</h2>
+      <p>Um dein Konto und deine Daten zu löschen, schreib uns an <a href="mailto:destek@baciim.com">destek@baciim.com</a>. Anfragen werden innerhalb von 30 Tagen bearbeitet.</p>
+    </div>
+
+    <div class="card">
+      <h2>👦 Datenschutz für Kinder</h2>
+      <p>Diese App richtet sich an Nutzer ab 9 Jahren. Wir erheben wissentlich keine Daten von Kindern unter 9 Jahren.</p>
+    </div>
+
+    <div class="card">
+      <h2>✉️ Kontakt</h2>
+      <p><a href="mailto:destek@baciim.com">destek@baciim.com</a></p>
+    </div>
+  </div>
+
+  <!-- FRANÇAIS -->
+  <div class="lang-section" id="lang-fr">
+    <div class="section-title">Politique de Confidentialité</div>
+    <div class="updated">Dernière mise à jour : avril 2026</div>
+    <p class="intro">Merci d'utiliser Bacıım. Votre vie privée compte pour nous.</p>
+
+    <div class="card">
+      <h2>🗂 Données Collectées</h2>
+      <ul>
+        <li><strong>Informations de compte :</strong> Données d'authentification lors de la connexion par e-mail ou Google.</li>
+        <li><strong>Informations de profil :</strong> Nom, signe du zodiaque, date de naissance et autres informations pour personnaliser votre expérience.</li>
+        <li><strong>Informations d'achat :</strong> Les achats de coins sont traités par Apple ; nous n'avons pas accès à vos données de paiement.</li>
+        <li><strong>Autorisation de notification :</strong> Nous demandons votre autorisation pour vous envoyer des notifications push.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ Utilisation de vos Données</h2>
+      <ul>
+        <li>Personnaliser vos lectures de voyance</li>
+        <li>Gérer votre solde de coins et vos achats</li>
+        <li>Vous notifier lorsque votre lecture est prête</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🔗 Services Tiers</h2>
+      <ul>
+        <li><strong>Supabase</strong> – Stockage sécurisé des données utilisateur.</li>
+        <li><strong>OneSignal</strong> – Envoi des notifications push.</li>
+        <li><strong>OpenAI</strong> – Lectures générées par IA ; vos données personnelles ne sont pas stockées par ces services.</li>
+        <li><strong>Google AdMob</strong> – Utilisé pour afficher des publicités intégrées.</li>
+        <li><strong>Apple IAP</strong> – Tous les paiements sont traités via l'infrastructure Apple.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🗑 Suppression des Données</h2>
+      <p>Pour supprimer votre compte et vos données, écrivez-nous à <a href="mailto:destek@baciim.com">destek@baciim.com</a>. Les demandes sont traitées dans les 30 jours.</p>
+    </div>
+
+    <div class="card">
+      <h2>👦 Confidentialité des Enfants</h2>
+      <p>Cette application est destinée aux utilisateurs de 9 ans et plus. Nous ne collectons pas sciemment de données auprès d'enfants de moins de 9 ans.</p>
+    </div>
+
+    <div class="card">
+      <h2>✉️ Contact</h2>
+      <p><a href="mailto:destek@baciim.com">destek@baciim.com</a></p>
+    </div>
+  </div>
+
+  <!-- ESPAÑOL -->
+  <div class="lang-section" id="lang-es">
+    <div class="section-title">Política de Privacidad</div>
+    <div class="updated">Última actualización: abril de 2026</div>
+    <p class="intro">Gracias por usar Bacıım. Tu privacidad es importante para nosotros.</p>
+
+    <div class="card">
+      <h2>🗂 Datos que Recopilamos</h2>
+      <ul>
+        <li><strong>Información de cuenta:</strong> Datos de autenticación al iniciar sesión con correo electrónico o Google.</li>
+        <li><strong>Información de perfil:</strong> Nombre, signo del zodiaco, fecha de nacimiento y otros datos para personalizar tu experiencia.</li>
+        <li><strong>Información de compra:</strong> Las compras de coins son procesadas por Apple; no tenemos acceso a tus datos de pago.</li>
+        <li><strong>Permiso de notificación:</strong> Solicitamos tu permiso para enviarte notificaciones push.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ Uso de tus Datos</h2>
+      <ul>
+        <li>Personalizar tus lecturas de adivinación</li>
+        <li>Gestionar tu saldo de coins y tus compras</li>
+        <li>Notificarte cuando tu lectura esté lista</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🔗 Servicios de Terceros</h2>
+      <ul>
+        <li><strong>Supabase</strong> – Almacenamiento seguro de datos de usuario.</li>
+        <li><strong>OneSignal</strong> – Envío de notificaciones push.</li>
+        <li><strong>OpenAI</strong> – Lecturas generadas por IA; tus datos personales no son almacenados por estos servicios.</li>
+        <li><strong>Google AdMob</strong> – Utilizado para mostrar anuncios dentro de la aplicación.</li>
+        <li><strong>Apple IAP</strong> – Todos los pagos se procesan a través de la infraestructura de Apple.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🗑 Eliminación de Datos</h2>
+      <p>Para eliminar tu cuenta y tus datos, escríbenos a <a href="mailto:destek@baciim.com">destek@baciim.com</a>. Las solicitudes se procesan en 30 días.</p>
+    </div>
+
+    <div class="card">
+      <h2>👦 Privacidad de Menores</h2>
+      <p>Esta aplicación está destinada a usuarios de 9 años o más. No recopilamos conscientemente datos de menores de 9 años.</p>
+    </div>
+
+    <div class="card">
+      <h2>✉️ Contacto</h2>
+      <p><a href="mailto:destek@baciim.com">destek@baciim.com</a></p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2026 Bacıım &nbsp;·&nbsp; <a href="mailto:destek@baciim.com">destek@baciim.com</a>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('lang-' + lang).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
 
 </body>
 </html>
